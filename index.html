@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rift Companion</title>
+
+  <link rel="stylesheet" href="style.css">
+  <link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#6c7dff">
+</head>
+
+<body>
+
+<div class="app">
+
+  <header class="header">
+    <h1>Rift Companion</h1>
+    <p>Offline Combat Tracker</p>
+  </header>
+
+  <!-- ==========================
+       CHARACTER
+  =========================== -->
+
+  <section class="card">
+
+    <h2>Character</h2>
+
+    <div class="field">
+
+      <label for="playerLevel">
+        Player Level
+      </label>
+
+      <select id="playerLevel">
+
+        <option value="1">1</option>
+        <option value="2">2</option>
+        <option value="3">3</option>
+        <option value="4">4</option>
+        <option value="5">5</option>
+        <option value="6">6</option>
+        <option value="7">7</option>
+        <option value="8">8</option>
+        <option value="9">9</option>
+        <option value="10">10</option>
+        <option value="11">11</option>
+        <option value="12">12</option>
+        <option value="13">13</option>
+        <option value="14">14</option>
+        <option value="15">15</option>
+        <option value="16">16</option>
+        <option value="17">17</option>
+        <option value="18">18</option>
+        <option value="19">19</option>
+        <option value="20">20</option>
+
+      </select>
+
+    </div>
+
+    <div class="field">
+
+      <label for="maxHPInput">
+        Max HP
+      </label>
+
+      <input
+        id="maxHPInput"
+        type="number"
+        min="1"
+        placeholder="Enter Max HP">
+
+    </div>
+
+    <div class="buttonRow">
+
+      <button id="createCharacterBtn">
+        Create Character
+      </button>
+
+      <button id="resetCharacterBtn" class="danger">
+        Reset
+      </button>
+
+    </div>
+
+  </section>
+
+  <!-- ==========================
+       STATUS
+  =========================== -->
+
+  <section class="card">
+
+    <h2>Status</h2>
+
+    <div class="statusItem">
+
+      <div class="statusHeader">
+
+        <span>HP</span>
+
+        <span id="hpText">
+          0 / 0
+        </span>
+
+      </div>
+
+      <div class="bar">
+
+        <div
+          id="hpBar"
+          class="fill hpFill">
+        </div>
+
+      </div>
+
+    </div>
+
+    <div class="statusItem">
+
+      <div class="statusHeader">
+
+        <span>FP</span>
+
+        <span id="fpText">
+          0 / 0
+        </span>
+
+      </div>
+
+      <div class="bar">
+
+        <div
+          id="fpBar"
+          class="fill fpFill">
+        </div>
+
+      </div>
+
+    </div>
+
+    <div class="statusItem">
+
+      <div class="statusHeader">
+
+        <span>Ultimate</span>
+
+        <span id="chargeText">
+          0 / 100
+        </span>
+
+      </div>
+
+      <div class="bar">
+
+        <div
+          id="chargeBar"
+          class="fill chargeFill">
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- ==========================
+       INCOMING DAMAGE
+  =========================== -->
+
+  <section class="card">
+
+    <h2>Incoming Damage</h2>
+
+    <div class="field">
+
+      <label for="enemyAttackType">
+        Enemy Attack
+      </label>
+
+      <select id="enemyAttackType">
+
+        <option value="BA">
+          Basic Attack
+        </option>
+
+        <option value="HA">
+          Heavy Attack
+        </option>
+
+        <option value="Skill A">
+          Skill A
+        </option>
+
+        <option value="Skill B">
+          Skill B
+        </option>
+
+        <option value="Ultimate">
+          Ultimate
+        </option>
+
+      </select>
+
+    </div>
+
+    <div class="field">
+
+      <label for="damageRoll">
+        d20 Roll
+      </label>
+
+      <input
+        id="damageRoll"
+        type="number"
+        min="1"
+        max="20">
+
+    </div>
+
+    <div class="field">
+
+      <label for="proficiencyInput">
+        Proficiency
+      </label>
+
+      <input
+        id="proficiencyInput"
+        type="number"
+        min="0"
+        max="3"
+        value="0">
+
+    </div>
+
+    <button id="applyDamageBtn">
+      Apply Damage
+    </button>
+
+  </section>
+
+  <!-- ==========================
+       HEALING
+  =========================== -->
+
+  <section class="card">
+
+    <h2>Healing</h2>
+
+    <div class="field">
+
+      <label for="healingRoll">
+        Healing Roll
+      </label>
+
+      <input
+        id="healingRoll"
+        type="number"
+        min="1"
+        max="20">
+
+    </div>
+
+    <div class="field">
+
+      <label for="magicModifier">
+        Magic Modifier
+      </label>
+
+      <input
+        id="magicModifier"
+        type="number"
+        value="0">
+
+    </div>
+
+    <div class="field">
+
+      <label for="skillTier">
+        Skill Tier
+      </label>
+
+      <input
+        id="skillTier"
+        type="number"
+        min="1"
+        value="1">
+
+    </div>
+
+    <button id="applyHealingBtn">
+      Apply Healing
+    </button>
+
+  </section>
+
+  <!-- ==========================
+       PLAYER ACTIONS
+  =========================== -->
+
+  <section class="card">
+
+    <h2>Player Actions</h2>
+
+    <div class="actionGrid">
+
+      <button id="basicAttackBtn">
+        Basic Attack
+      </button>
+
+      <button id="heavyAttackBtn">
+        Heavy Attack
+      </button>
+
+      <button id="coreSkillBtn">
+        Core Skill
+      </button>
+
+      <button id="ultimateBtn" class="ultimateButton">
+        Ultimate
+      </button>
+
+    </div>
+
+  </section>
+
+  <!-- ==========================
+       COMBAT LOG
+  =========================== -->
+
+  <section class="card">
+
+    <div class="logHeader">
+
+      <h2>Combat Log</h2>
+
+      <button id="clearLogBtn">
+        Clear
+      </button>
+
+    </div>
+
+    <div
+      id="combatLog"
+      class="combatLog">
+
+    </div>
+
+  </section>
+
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>
